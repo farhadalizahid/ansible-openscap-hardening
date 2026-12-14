@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oval_definitions xmlns="http://oval.mitre.org/XMLSchema/oval-definitions-5" xmlns:oval="http://oval.mitre.org/XMLSchema/oval-common-5" xmlns:ind="http://oval.mitre.org/XMLSchema/oval-definitions-5#independent">
+  <generator>
+    <oval:schema_version>5.10</oval:schema_version>
+    <oval:timestamp>2026-12-14T00:00:00</oval:timestamp>
+  </generator>
+  <definitions>
+    <definition class="compliance" id="oval:com.example:def:1" version="1">
+      <metadata>
+        <title>SSH password login disabled</title>
+        <description>Checks the hardening file</description>
+      </metadata>
+      <criteria>
+        <criterion test_ref="oval:com.example:tst:1"/>
+      </criteria>
+    </definition>
+  </definitions>
+  <tests>
+    <ind:textfilecontent54_test id="oval:com.example:tst:1" version="1" check="all" comment="password login off">
+      <ind:object object_ref="oval:com.example:obj:1"/>
+    </ind:textfilecontent54_test>
+  </tests>
+  <objects>
+    <ind:textfilecontent54_object id="oval:com.example:obj:1" version="1">
+      <ind:filepath>/etc/ssh/sshd_config.d/00-hardening.conf</ind:filepath>
+      <ind:pattern operation="pattern match">^\s*PasswordAuthentication\s+no\s*$</ind:pattern>
+      <ind:instance datatype="int">1</ind:instance>
+    </ind:textfilecontent54_object>
+  </objects>
+</oval_definitions>

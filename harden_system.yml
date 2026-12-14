@@ -1,0 +1,26 @@
+- name: Harden system
+  hosts: local
+  become: true
+  tasks:
+    - name: Remove unneeded services
+      ansible.builtin.apt:
+        name: [telnetd, nfs-kernel-server, rpcbind]
+        state: absent
+    - name: Protect passwd file
+      ansible.builtin.file:
+        path: /etc/passwd
+        mode: '0644'
+    - name: Allow SSH
+      ansible.builtin.command: ufw allow 22/tcp
+    - name: Enable firewall
+      ansible.builtin.command: ufw --force enable
+    - name: Disable SSH passwords
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-hardening.conf
+        content: |
+          PasswordAuthentication no
+        mode: '0644'
+    - name: Reload SSH
+      ansible.builtin.service:
+        name: ssh
+        state: reloaded
